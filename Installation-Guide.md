@@ -1,5 +1,3 @@
-# Installation Guide
-
 Ensure CommandsAPI is included in your project. If you're using Maven or Gradle, add the corresponding dependency to your configuration file.
 
 #### For Gradle
