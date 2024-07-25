@@ -1,4 +1,4 @@
-# CommandsAPI
+## CommandsAPI
 
 CommandsAPI is a Java library designed to simplify the creation and management of commands in Spigot plugins. It provides a robust framework for defining commands, subcommands, and custom arguments with automatic validation and conversion.
 
@@ -8,3 +8,6 @@ CommandsAPI is a Java library designed to simplify the creation and management o
 - **Subcommand Management**: Organize your commands into subcommands for better structure.
 - **Argument Conversion**: Automatically convert and validate command arguments.
 - **Auto-Completion**: Add auto-completion for commands and their arguments.
+
+## Summary
+- [Installation Guide](https://github.com/Traqueur-dev/CommandsAPI/wiki/Installation-Guide)
