@@ -65,6 +65,8 @@ public class MyPlugin extends JavaPlugin {
 
 You can add auto-completion for commands and their arguments by implementing the `TabConverter` interface in your custom `ArgumentConverter` and overriding the `onCompletion` method. Additionally, you can specify auto-completion for specific arguments by using the methods `addArgs(String name, TabConverter converter)` or `addOptionalArgs(String name, TabConverter converter)` when you register your arguments.
 
+Completion work with permissions, if the sender doesn't have the permission of a command, he doesn't see the completion of the command.
+
 ```java
 public class CustomArgument implements ArgumentConverter<CustomType>, TabConverter {
 
