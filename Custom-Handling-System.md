@@ -2,6 +2,8 @@
 
 The `MessageHandler` interface in CommandsAPI allows you to define custom messages for various command-related events, such as lacking permissions, missing arguments, and unrecognized arguments. This page will guide you through the process of creating your own message handling system by overriding the default messages.
 
+Thanks to [Robotv2](https://github.com/Robotv2) for the idea.
+
 ## `MessageHandler` Interface
 
 The `MessageHandler` interface provides methods to retrieve messages for different scenarios:
