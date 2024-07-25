@@ -11,3 +11,4 @@ CommandsAPI is a Java library designed to simplify the creation and management o
 
 ## Summary
 - [Installation Guide](https://github.com/Traqueur-dev/CommandsAPI/wiki/Installation-Guide)
+- [Getting Started](https://github.com/Traqueur-dev/CommandsAPI/wiki/Getting-Started)
