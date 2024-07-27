@@ -285,7 +285,7 @@ With these examples, you can easily create and manage both parent and subcommand
 
 Keep in mind, the permission is for a specific node of a permission, so if subcommand have a permission and the player have not the permission, the subcommand doesn't run. Aliases work for subcommand if the main command have aliases you can run `/alias subcommand`.
 
-#### Command Unregistration
+### Command Unregistration
 
 You can unregister commands using either the command name or its instance. Additionally, you have the option to unregister only the main command or include all its subcommands. This flexibility helps in maintaining a clean and organized command structure.
 
