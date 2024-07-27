@@ -284,3 +284,60 @@ public class MyPlugin extends JavaPlugin {
 With these examples, you can easily create and manage both parent and subcommands in your plugin.
 
 Keep in mind, the permission is for a specific node of a permission, so if subcommand have a permission and the player have not the permission, the subcommand doesn't run. Aliases work for subcommand if the main command have aliases you can run `/alias subcommand`.
+
+#### Command Unregistration
+
+You can unregister commands using either the command name or its instance. Additionally, you have the option to unregister only the main command or include all its subcommands. This flexibility helps in maintaining a clean and organized command structure.
+
+To unregister a command, use the CommandManager methods:
+
+`unregisterCommand(String label, boolean subcommands)` or `unregisterCommand(Command<?> command, boolean subcommands)`
+
+Or their overloaded versions:
+
+`unregisterCommand(String label)` or `unregisterCommand(Command<?> command)`
+
+Alternatively, you can directly call the methods in the Command class:
+
+`unregister(boolean subcommands)` or `unregister()`
+
+Exemple:
+
+```java
+public class HelloCommand extends Command<MyPlugin> {
+
+    public HelloCommand(MyPlugin plugin) {
+        super(plugin, "hello");
+    }
+
+    @Override
+    public void execute(CommandSender sender, Arguments args) {
+        sender.sendMessage("Hello World!");
+    }
+}
+```
+```java
+public class MyPlugin extends JavaPlugin {
+
+    private CommandManager commandManager;
+    private HelloCommand helloCommand;
+
+    @Override
+    public void onEnable() {
+        commandManager = new CommandManager(this);
+        
+        // Registering the "hello" command
+        helloCommand = new HelloCommand(this);
+        commandManager.registerCommand(helloCommand);
+
+       commandManager.unregisterCommand("hello");
+       //or
+       commandManager.unregisterCommand(helloCommand);
+      //or
+      helloCommand.unregister();
+    }
+}
+```
+
+It's important to note that unregisterCommand(String label) does not unregister all aliases of the command, whereas unregisterCommand(Command<?> command) does unregister all aliases.
+
