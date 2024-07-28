@@ -331,13 +331,11 @@ public class MyPlugin extends JavaPlugin {
         commandManager.registerCommand(helloCommand);
 
        commandManager.unregisterCommand("hello");
-       //or
-       commandManager.unregisterCommand(helloCommand);
-      //or
-      helloCommand.unregister();
+//or
+helloCommand.unregister();
     }
 }
 ```
 
-It's important to note that unregisterCommand(String label) does not unregister all aliases of the command, whereas unregisterCommand(Command<?> command) does unregister all aliases.
+It's important to note that unregisterCommand(String label) does unregistrer all alias of the command. 
 
