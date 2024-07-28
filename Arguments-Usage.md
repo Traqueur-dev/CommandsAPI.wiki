@@ -76,7 +76,7 @@ public class CustomArgument implements ArgumentConverter<CustomType>, TabConvert
     }
 
     @Override
-    public List<String> onCompletion() {
+    public List<String> onCompletion(CommandSender sender) {
         return /*list of completion suggestions*/;
     }
 }
@@ -90,7 +90,7 @@ public class GreetCommand extends Command<JavaPlugin> {
         setDescription("A greeting command");
         setUsage("/greet <name>");
         addArgs("name:custom");
-        addArgs("number:int", () -> Arrays.asList("1", "2", "3"));
+        addArgs("number:int", (sender) -> Arrays.asList("1", "2", "3"));
     }
 
     @Override
