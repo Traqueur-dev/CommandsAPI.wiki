@@ -17,18 +17,9 @@ public interface MessageHandler {
 
     String getOnlyInGameMessage();
 
-    String getMissingArgsMessage();
-
     String getArgNotRecognized();
 
-    default String getMessage(Messages type) {
-        return switch (type) {
-            case NO_PERMISSION -> getNoPermissionMessage();
-            case ONLY_IN_GAME -> getOnlyInGameMessage();
-            case MISSING_ARGS -> getMissingArgsMessage();
-            case ARG_NOT_RECOGNIZED -> getArgNotRecognized();
-        };
-    }
+    String getRequirementMessage();
 }
 ```
 
@@ -54,13 +45,13 @@ public class CustomMessagehandler extends MessageHandler {
     }
 
     @Override
-    public String getMissingArgsMessage() {
-        return /* your implementation */;
-    }
-
-    @Override
     public String getArgNotRecognized() {
         return /* your implementation */;
+    }
+    
+    @Override
+    public String getRequirementMessage() {
+        return /* your implementation */
     }
 }
 ```
@@ -70,14 +61,12 @@ public class CustomMessagehandler extends MessageHandler {
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private final CommandManager commandManager;
+    private final CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
         commandManager.setMessageHandler(new MyMessageHandler());
-        //or
-        Lang.setMessageHandler(new MyMessageHandler());
     }
 }
 ```
