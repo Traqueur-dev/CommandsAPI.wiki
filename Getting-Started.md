@@ -5,11 +5,11 @@ In your plugin's `onEnable` method, create a new instance of the `CommandManager
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private final CommandManager commandManager;
+    private final CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
     }
 }
 ```
@@ -19,9 +19,9 @@ public class MyPlugin extends JavaPlugin {
 This is an exemple to create the simple commande `/hello`
 
 ```java
-public class HelloCommand extends SimpleCommand {
+public class HelloCommand extends Command<MyPlugin> {
 
-    public HelloCommand(JavaPlugin plugin) {
+    public HelloCommand(MyPlugin plugin) {
         super(plugin, "hello");
     }
 
@@ -37,11 +37,11 @@ public class HelloCommand extends SimpleCommand {
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private final CommandManager commandManager;
+    private final CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
         commandManager.registerCommands(new HelloCommand(this));
     }
 }
