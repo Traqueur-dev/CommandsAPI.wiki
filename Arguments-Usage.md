@@ -1,6 +1,8 @@
 ### Adding Arguments
 
-You can add arguments to your commands using the methods `addArgs` and `addOptionalArgs`. The `addArgs` method is for required arguments, while the `addOptionalArgs` method is for optional arguments. Each argument must have a name and a type, and the framework will automatically convert the argument to the specified type using the syntax `name:type`.
+You can add arguments to your commands using the methods `addArgs` and `addOptionalArgs`. The `addArgs` method is for required arguments, while the `addOptionalArgs` method is for optional arguments. Each argument must have a name and a type, and the framework will automatically convert the argument to the specified type.
+
+You have several methods to add arguments. The API, will create a string name:type to parse the argument. You can add argument directly with this method or you can use the <class>.class directly.
 
 ```java
 public class GreetCommand extends Command<JavaPlugin> {
@@ -10,6 +12,8 @@ public class GreetCommand extends Command<JavaPlugin> {
         setDescription("A greeting command");
         setUsage("/greet <name>");
         addArgs("name:string");
+        //or
+        addArgs("name", String.class);
     }
 
     @Override
@@ -27,12 +31,14 @@ Here are all the available types you can use for arguments:
 | Type           | Identifier     | Description                                               |
 |----------------|----------------|-----------------------------------------------------------|
 | `String`       | `string`       | Accepts any string without conversion.                    |
-| `Integer`      | `int`          | Converts input to an integer.                             |
+| `Integer`      | `integer`          | Converts input to an integer.                             |
 | `Double`       | `double`       | Converts input to a double.                               |
 | `Long`         | `long`         | Converts input to a long.                                 |
 | `Player`       | `player`       | Converts input to a `Player` object if the player is online. |
 | `OfflinePlayer`| `offlineplayer`| Converts input to an `OfflinePlayer` object, allowing access to players not currently online. |
 | `String`       | `infinite`     | Accepts an infinite amount of strings as a single argument. |
+
+/!\ infinite argument type must be use with the classic system <name:infinite>.
 
 #### Custom Argument Types
 
@@ -51,24 +57,26 @@ public class CustomArgument implements ArgumentConverter<CustomType> {
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private CommandManager commandManager;
+    private CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
-        commandManager.registerArgumentType(CustomType.class, "custom", new CustomArgument());
+        commandManager = new CommandManager<>(this);
+        commandManager.registerConverter(CustomType.class, "customtype", new CustomArgument());
+        //or 
+        commandManager.registerConverter(CustomType.class, new CustomArgument());
     }
 }
 ```
 
 ### Auto-Completion
 
-You can add auto-completion for commands and their arguments by implementing the `TabConverter` interface in your custom `ArgumentConverter` and overriding the `onCompletion` method. Additionally, you can specify auto-completion for specific arguments by using the methods `addArgs(String name, TabConverter converter)` or `addOptionalArgs(String name, TabConverter converter)` when you register your arguments.
+You can add auto-completion for commands and their arguments by implementing the `TabCompleter` interface in your custom `ArgumentConverter` and overriding the `onCompletion` method. Additionally, you can specify auto-completion for specific arguments by using the methods `addArgs(String name, TabCompleter converter)` or `addOptionalArgs(String name, TabCompleter converter)` when you register your arguments.
 
 Completion work with permissions, if the sender doesn't have the permission of a command, he doesn't see the completion of the command.
 
 ```java
-public class CustomArgument implements ArgumentConverter<CustomType>, TabConverter {
+public class CustomArgument implements ArgumentConverter<CustomType>, TabCompleter {
 
     @Override
     public CustomType apply(String input) {
@@ -88,9 +96,9 @@ public class GreetCommand extends Command<JavaPlugin> {
     public GreetCommand(JavaPlugin plugin) {
         super(plugin, "greet");
         setDescription("A greeting command");
-        setUsage("/greet <name>");
-        addArgs("name:custom");
-        addArgs("number:int", (sender) -> Arrays.asList("1", "2", "3"));
+        setUsage("/greet <name> <number>");
+        addArgs("name", CustomType.class);
+        addArgs("number", Integer.class, (sender) -> Arrays.asList("1", "2", "3"));
     }
 
     @Override
