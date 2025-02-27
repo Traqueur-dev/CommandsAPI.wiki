@@ -1,19 +1,15 @@
 ### Registering Command
 
-To create a subcommand, extend the `Command<T extends JavaPlugin>` or `SimpleCommand` class and implement the `execute` method. 
-
 The `Command<T extends JavaPlugin>` class is a generic class that provides a more powerful and flexible framework for creating commands. By extending this class, you gain access to a variety of features of your own plugin's main class.
-
-The `SimpleCommand` class is a straightforward, easy-to-use base class for creating commands. It is designed to be simple. It's optimal for developers doesb' understend generic type or for simple plugin.
 
 Then use `registerCommand` from `CommandManager`.
 
 **Example:**
 
 ```java
-public class HelloCommand extends Command<JavaPlugin> {
+public class HelloCommand extends Command<MyPlugin> {
 
-    public HelloCommand(JavaPlugin plugin) {
+    public HelloCommand(MyPlugin plugin) {
         super(plugin, "hello");
     }
 
@@ -27,11 +23,11 @@ public class HelloCommand extends Command<JavaPlugin> {
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private CommandManager commandManager;
+    private CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
         commandManager.registerCommand(new HelloCommand(this));
     }
 }
@@ -43,7 +39,7 @@ The `Command<T extends JavaPlugin>` class in CommandsAPI provides several method
 
 #### `setUsage`
 
-The `setUsage` method sets the usage message for the command. This message is typically displayed when a user provides incorrect arguments or asks for help with the command.
+The `setUsage` method sets the usage message for the command. This message is typically displayed when a user provides incorrect arguments or asks for help with the command. If you not specify a usage with this method, a generic usage of the command will be sended.
 
 **Syntax:**
 ```java
@@ -185,7 +181,7 @@ public class MyCommand extends Command<MyPlugin> {
 
 ### Registering Subcommands
 
-To create a subcommand, extend the `Command` or `SimpleCommand` class and implement the `execute` method. Then, add the subcommand to the parent command using the `addSubcommand` method. The framework will automatically handle the subcommand routing for you.
+To create a subcommand, extend the `Command` class and implement the `execute` method. Then, add the subcommand to the parent command using the `addSubcommand` method. The framework will automatically handle the subcommand routing for you.
 
 **Example:** The name of the subcommand is "sub" and the parent command is "hello".
 
@@ -194,9 +190,9 @@ To create a subcommand, extend the `Command` or `SimpleCommand` class and implem
 First, create the subcommand by extending the `Command` class and implementing the `execute` method:
 
 ```java
-public class SubCommand extends Command<JavaPlugin> {
+public class SubCommand extends Command<MyPlugin> {
 
-    public SubCommand(JavaPlugin plugin) {
+    public SubCommand(MyPlugin plugin) {
         super(plugin, "sub");
     }
 
@@ -210,9 +206,9 @@ public class SubCommand extends Command<JavaPlugin> {
 Next, add the subcommand to the parent command:
 
 ```java
-public class HelloCommand extends Command<JavaPlugin> {
+public class HelloCommand extends Command<MyPlugin> {
 
-    public HelloCommand(JavaPlugin plugin) {
+    public HelloCommand(MyPlugin plugin) {
         super(plugin, "hello");
         addSubcommand(new SubCommand(plugin));
     }
@@ -256,11 +252,11 @@ To register your commands, use the `CommandManager` in your plugin's `onEnable` 
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private CommandManager commandManager;
+    private CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
         commandManager.registerCommands(new HelloCommand(this));
     }
 }
@@ -271,11 +267,11 @@ or, if you're using the dotted notation:
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private CommandManager commandManager;
+    private CommandManager<MyPlugin> commandManager;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
         commandManager.registerCommands(new SubWithDotCommand(this));
     }
 }
@@ -319,20 +315,20 @@ public class HelloCommand extends Command<MyPlugin> {
 ```java
 public class MyPlugin extends JavaPlugin {
 
-    private CommandManager commandManager;
+    private CommandManager<MyPlugin> commandManager;
     private HelloCommand helloCommand;
 
     @Override
     public void onEnable() {
-        commandManager = new CommandManager(this);
+        commandManager = new CommandManager<>(this);
         
         // Registering the "hello" command
         helloCommand = new HelloCommand(this);
         commandManager.registerCommand(helloCommand);
 
        commandManager.unregisterCommand("hello");
-//or
-helloCommand.unregister();
+       //or
+       helloCommand.unregister();
     }
 }
 ```
