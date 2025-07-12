@@ -135,7 +135,7 @@ public class CustomConverter implements ArgumentConverter<CustomType>, TabComple
 
 ```java
 addArgs("name", CustomType.class);
-addArgs("number", Integer.class, sender -> Arrays.asList("1", "2", "3"));
+addArgs("number", Integer.class, (sender, args) -> Arrays.asList("1", "2", "3"));
 ```
 
 ---
@@ -151,7 +151,7 @@ addArgs("number", Integer.class, sender -> Arrays.asList("1", "2", "3"));
 
 - Prefer using `addArgs("name", Type.class)` instead of `"name:type"`
 - Use `"name:infinite"` only for infinite string collection
-- Retrieve infinite args using `args.getRaw("name")`
+- Retrieve infinite args using `String infinireStr = args.get("name")`
 - Completions are platform-aware and permission-sensitive
 
 ---
